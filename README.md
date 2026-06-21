@@ -1,16 +1,50 @@
-# React + Vite
+# CCNA Exam Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app to practice **CCNA networking exam questions by module**. Pick a module, answer a shuffled set of questions, and get instant results — with your progress auto-saved and a history of past attempts.
 
-Currently, two official plugins are available:
+Built to study for the Cisco CCNA / networking course.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Practice by module** — questions grouped by topic
+- **Multiple question types** — single choice, multiple choice, and matching
+- **Shuffled questions** on every attempt
+- **Auto-saved progress** — close the tab and resume an in-progress quiz (stored in `localStorage`)
+- **Results & review** — final score, percentage, and a per-question review
+- **Attempt history** — every finished quiz is saved with its date, module and score
+- **No backend** — everything runs in the browser
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+- **React 19** + **Vite**
+- State with React hooks; persistence via `localStorage`
+
+---
+
+## Running locally
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build
+npm run preview   # preview the production build
+```
+
+---
+
+## Project structure
+
+```
+src/
+├── data/modules        — question banks, one per module
+├── components/
+│   ├── ModuleSelector  — choose a module / resume / view history
+│   ├── QuizCard        — renders a question and captures the answer
+│   ├── Results         — score, percentage and per-question review
+│   └── History         — list of past attempts
+└── App.jsx             — quiz flow and state
+```
